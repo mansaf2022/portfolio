@@ -557,25 +557,25 @@
         <div>
           <h3>Rail Fault Detection on a Model Train</h3>
           <p class="context">Work project, built with Literal Labs ModelMill</p>
-          <p class="pitch">A compact logic-based model on a Raspberry Pi 5 model train detects staged track obstructions from vibration, at a fraction of conventional compute cost.</p>
-          <ul class="tags" aria-label="Key tools"><li>C/C++</li><li>Python</li><li>Logic-based networks</li><li>XGBoost</li><li>Raspberry Pi 5</li></ul>
+          <p class="pitch">A model-railway testbed on a Raspberry Pi 5 that uses on-board vibration sensing and a compact edge model to flag staged track obstructions.</p>
+          <ul class="tags" aria-label="Key tools"><li>C/C++</li><li>Python</li><li>Logic-based networks</li><li>Feature engineering</li><li>Raspberry Pi 5</li></ul>
           <svg class="anim" id="s-rail" viewBox="0 0 320 200" role="img" aria-label="Schematic: a model train passes an obstruction and the vibration trace spikes, raising a detection."></svg>
         </div>
         <div>
           <ul class="results">
-            <li>On twelve recordings made after training, the logic-based model scored 0.691 balanced accuracy, ahead of XGBoost (0.670) and random forest (0.548). It uses 0.10 mJ, 54 KB of flash and 0.080 ms per inference, which is 212× faster and 220× more energy-efficient than the random forest.</li>
-            <li>The dataset was 36 recordings (38 minutes), turned into 2,792 windows of 80 features. Adding the longer 12.8-second timescale lifted accuracy by about 19 points.</li>
-            <li>It found obstructions reliably but missed a gradual ramp fault.</li>
+            <li>Built a working testbed: a sensor-equipped model train, staged track faults and a repeatable data-collection protocol.</li>
+            <li>Developed a feature pipeline for vibration data and deployed a compact logic-based model on the Pi for live, on-device inference.</li>
+            <li>Evaluated the model on recordings made after training, and compared it with conventional machine-learning models.</li>
           </ul>
           <details>
             <summary>Role, tools and skills</summary>
             <div class="detail-body">
               <h4>Summary</h4>
-              <p>Track inspection relies on dedicated inspection trains, so I tested whether a model small enough for a microcontroller could let ordinary trains report faults. I built a Raspberry Pi 5 model-railway testbed, collected 38 minutes of vibration data across staged faults, and deployed a logic-based network through Literal Labs' ModelMill.</p>
+              <p>Track inspection usually relies on dedicated inspection trains. This project explored whether a model small enough for a microcontroller could let ordinary trains report faults as they run. I built a Raspberry Pi 5 model-railway testbed, collected vibration data across staged faults, and deployed a logic-based network built with Literal Labs' ModelMill.</p>
               <h4>My role</h4>
               <ul>
-                <li>Built the Raspberry Pi 5 testbed, wired the MPU-6050 motion sensor, and designed the fault-staging and data-collection protocol.</li>
-                <li>Engineered an 80-feature, two-timescale pipeline, trained the model in ModelMill, and compiled the generated SDK on the Pi.</li>
+                <li>Built the Raspberry Pi 5 testbed, wired the motion sensor, and designed the fault-staging and data-collection protocol.</li>
+                <li>Engineered a multi-timescale feature pipeline, trained the model in ModelMill, and compiled the generated SDK on the Pi.</li>
                 <li>Built live inference on top of it and tested it on recordings made after training.</li>
               </ul>
               <h4>Tools and technologies</h4>
@@ -585,7 +585,7 @@
                 <li>Embedded sensing and hardware integration</li>
                 <li>Experimental design and data collection, including drift-aware controls</li>
                 <li>Feature engineering for time-series sensor data</li>
-                <li>Honest model evaluation on unseen data, reporting negative results</li>
+                <li>Model evaluation on unseen data</li>
                 <li>Edge deployment of C/C++ models from Python</li>
               </ul>
             </div>
@@ -595,27 +595,28 @@
 
       <article class="project" id="v8-gear">
         <div>
-          <h3>Gear Fault Detection: Data Collection and LBN Benchmark</h3>
+          <h3>Gear Fault Detection: Data Collection and Edge-Model Evaluation</h3>
           <p class="context">Work project, built with Literal Labs ModelMill</p>
-          <p class="pitch">Vibration data from a model V8 rig, on which a 51.9 KiB binary LBN model reached 0.94 accuracy at 0.073 ms per prediction.</p>
+          <p class="pitch">A vibration test rig on a working model V8 engine, built to collect gear-fault data and evaluate compact models small enough for a microcontroller.</p>
           <ul class="tags" aria-label="Key tools"><li>Data acquisition</li><li>Python</li><li>LBN models</li><li>scikit-learn</li><li>Raspberry Pi 5</li></ul>
           <svg class="anim" id="s-gear" viewBox="0 0 320 200" role="img" aria-label="Schematic: a gear with a missing tooth turns and the vibration trace shows an impact each time the gap meets the pinion."></svg>
         </div>
         <div>
           <ul class="results">
-            <li>LBN scored 0.94 accuracy (the supplier's session-grouped result). The comparison models scored 0.974 (logistic regression, XGBoost), 0.949 (gradient boosting), 0.923 (decision tree, random forest), 0.856 (SVM), 0.831 (MLP) and 0.772 (k-NN).</li>
-            <li>LBN was the fastest of 11 models at 0.073 ms per prediction. That is 237× faster than a random forest (17.299 ms), with 11× less energy (2.65 vs 28.44 mJ) and a 28× smaller artefact (51.9 KiB flash vs 1,440 KiB pickle).</li>
+            <li>Built an instrumented test rig and collected a labelled vibration dataset across several gearbox speeds, with tooth faults staged on 3D-printed gears.</li>
+            <li>Set up quality checks that caught rig problems before fault recordings began, so the dataset could be trusted.</li>
+            <li>Evaluated Literal Labs' compact LBN model alongside conventional machine-learning models for edge deployment.</li>
           </ul>
           <details>
             <summary>Role, tools and skills</summary>
             <div class="detail-body">
               <h4>Summary</h4>
-              <p>Can a model small enough for a microcontroller detect a damaged gear? I built a Raspberry Pi 5 test rig on a working model V8 engine and recorded 500 Hz vibration data across four gearbox speeds, with tooth faults staged on 3D-printed gears. Literal Labs' binary LBN model reached 0.94 accuracy in 51.9 KiB of flash and was the fastest of 11 models compared.</p>
+              <p>Can a model small enough for a microcontroller detect a damaged gear? I built a Raspberry Pi 5 test rig on a working model V8 engine, recorded vibration data across different gearbox speeds with tooth faults staged on 3D-printed gears, and used it to evaluate Literal Labs' compact LBN model against conventional models.</p>
               <h4>My role</h4>
               <ul>
                 <li>Built the 1,169-piece V8 test rig and mounted and wired the accelerometer to the Pi.</li>
-                <li>Diagnosed and fixed a sampling fault (69.3% sample loss, resolved by raising the I2C bus speed).</li>
-                <li>Staged faults on 3D-printed gears and collected the 64-session dataset.</li>
+                <li>Diagnosed and fixed a sampling fault that was dropping data, by raising the I2C bus speed.</li>
+                <li>Staged faults on 3D-printed gears and collected the labelled dataset.</li>
                 <li>Ran a pre-batch check that caught a loose timing chain before any fault recordings were made.</li>
               </ul>
               <h4>Tools and technologies</h4>
@@ -624,7 +625,7 @@
               <ul>
                 <li>Sensor data acquisition and experimental design</li>
                 <li>Data quality control</li>
-                <li>Model benchmarking and validation</li>
+                <li>Model evaluation and validation</li>
                 <li>Embedded ML evaluation</li>
                 <li>Technical reporting</li>
               </ul>
