@@ -277,6 +277,25 @@
   }
   @media (max-width: 26rem) { .arch-disks { grid-template-columns: 1fr; } }
 
+  /* Two-way flow between three machines (edge vision): side by side on wide screens, stacked on phones */
+  .loop-row { display: grid; gap: 0.75rem; }
+  .loop-row .arch-node small { margin-top: 0.3rem; }
+  .loop-link { display: grid; gap: 0.35rem; justify-items: center; text-align: center; font-family: var(--display); font-size: 0.875rem; font-weight: 600; line-height: 1.3; color: var(--accent); }
+  .loop-link span::before { content: "\2193\00a0"; }
+  .loop-link .back-way::before { content: "\2191\00a0"; }
+  @media (min-width: 52rem) {
+    .loop-row { grid-template-columns: 1fr 7.5rem 1fr 7.5rem 1fr; align-items: stretch; }
+    .loop-link { align-content: center; gap: 1.5rem; }
+    .loop-link span { position: relative; width: 100%; padding-bottom: 0.45rem; border-bottom: 2px dashed var(--accent); }
+    .loop-link span::before { content: none; }
+    .loop-link span::after { content: ""; position: absolute; right: -2px; bottom: -7px; border: 6px solid transparent; border-left: 8px solid var(--accent); border-right: 0; }
+    .loop-link .back-way::before { content: none; }
+    .loop-link .back-way::after { right: auto; left: -2px; border: 6px solid transparent; border-right: 8px solid var(--accent); border-left: 0; }
+  }
+  .demo-video { margin: 0; max-width: 52rem; }
+  .demo-video video { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 8px; background: #fff; }
+  .demo-video figcaption { margin-top: 0.5rem; font-size: 0.9375rem; color: var(--graphite); }
+
   /* Screenshot placeholders: replace each with an <img> when the pictures are ready */
   .shots { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
   .shot { margin: 0; }
@@ -288,7 +307,7 @@
   /* Printing or saving as PDF: show every detail panel and drop the interactive parts */
   @media print {
     body { background: #fff; font-size: 10.5pt; }
-    .site-head nav, .skip, .actions, summary, .trace, .cv-dialog, .contact .btn, .anim, .back, .shot-box { display: none; }
+    .site-head nav, .skip, .actions, summary, .trace, .cv-dialog, .contact .btn, .anim, .back, .shot-box, .demo-video { display: none; }
     .hero { padding-block: 0 1rem; }
     .project { break-inside: avoid-page; padding-block: 1rem; }
     .project > :first-child { position: static; }
@@ -657,6 +676,15 @@
               <span class="more" aria-hidden="true">Read the build notes</span>
             </div>
           </li>
+          <li class="lab-card">
+            <h2><a href="#lab-edge-vision">Edge Vision Inspection on a Raspberry Pi 5</a></h2>
+            <p>A Raspberry Pi 5 that sorts photos of metal castings into OK and faulty, asks me about the ones it is unsure of, and undoes a bad model update by itself.</p>
+            <ul class="tags" aria-label="Topics"><li>Raspberry Pi 5</li><li>Computer vision</li><li>PyTorch</li><li>ONNX Runtime</li><li>Python</li><li>Flask</li><li>Edge ML</li></ul>
+            <div class="card-foot">
+              <span class="mini">About 12 ms per image, no cloud</span>
+              <span class="more" aria-hidden="true">Read the build notes</span>
+            </div>
+          </li>
           <!-- Add the next Lab project here: copy the <li class="lab-card"> block above and point its link at a new detail section -->
         </ul>
       </div>
@@ -765,6 +793,108 @@
               <figcaption>The 2011-era desktop now running as home-server</figcaption>
             </figure>
           </div>
+        </section>
+
+        <div class="detail-foot"><a class="back" href="#lab">Back to Lab</a></div>
+      </div>
+    </article>
+
+    <article class="lab-detail" id="lab-edge-vision" data-title="Edge Vision Inspection" aria-labelledby="ev-title" hidden>
+      <div class="wrap">
+        <a class="back" href="#lab">Back to Lab</a>
+
+        <header class="detail-head">
+          <p class="context">Lab project, in progress</p>
+          <h1 id="ev-title" tabindex="-1">Edge Vision Inspection on a Raspberry Pi 5</h1>
+          <p class="lede">A Raspberry Pi 5 that sorts photos of metal castings into OK and faulty, asks me about the ones it is unsure of, and undoes a bad model update by itself.</p>
+          <ul class="tags" aria-label="Topics"><li>Raspberry Pi 5</li><li>Computer vision</li><li>PyTorch</li><li>ONNX Runtime</li><li>Python</li><li>Flask</li><li>Edge ML</li></ul>
+        </header>
+
+        <ul class="stats" aria-label="Results">
+          <li><b>≈12 ms</b><span>to load and check one saved image on the Pi</span></li>
+          <li><b>170 of 170</b><span>decisions the same on the Pi as on the laptop</span></li>
+          <li><b>67 °C</b><span>peak in five minutes at full load, down from 82 °C</span></li>
+          <li><b>Auto</b><span>return to the previous model after a bad update</span></li>
+        </ul>
+
+        <section class="lab-section wide" aria-labelledby="ev-arch">
+          <h2 id="ev-arch">How it fits together</h2>
+          <figure class="arch" role="group" aria-label="Architecture: the Raspberry Pi sends unsure images to the home server, which passes labelled images to the laptop. The laptop returns a new model to the server, and the Pi installs it once I approve it.">
+            <div class="loop-row">
+              <div class="arch-node server">
+                <b>Raspberry Pi 5</b>
+                <small>Decides OK or faulty</small>
+                <small>Keeps images in a queue if the server is off</small>
+                <small>Tests each new model before using it</small>
+              </div>
+              <div class="loop-link"><span>unsure images</span><span class="back-way">approved model</span></div>
+              <div class="arch-node">
+                <b>Home server</b>
+                <small>Stores images, labels and model versions</small>
+                <small>Private review page where I label images and see which model is live</small>
+              </div>
+              <div class="loop-link"><span>labelled images</span><span class="back-way">new model</span></div>
+              <div class="arch-node">
+                <b>Laptop</b>
+                <small>Retrains the model</small>
+                <small>Compares it with the current one, using a rule set in advance</small>
+              </div>
+            </div>
+            <figcaption>The server is the one from my <a href="#lab-home-server">home server project</a>. All traffic stays on the private VPN.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lab-section wide" aria-labelledby="ev-demo">
+          <h2 id="ev-demo">See the loop</h2>
+          <figure class="demo-video">
+            <video controls muted playsinline preload="none" poster="lab/edge-vision-poster.jpg" width="1920" height="1080" aria-label="Animated walkthrough of the inspection and retraining loop, without sound">
+              <source src="lab/edge-vision-demo.mp4" type="video/mp4">
+            </video>
+            <figcaption>Animated walkthrough, 1 min 41 s, no sound. The casting is an illustration.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lab-section" aria-labelledby="ev-problem">
+          <h2 id="ev-problem">The problem</h2>
+          <p>A model trained once will meet parts it handles badly. I wanted a small device that decides on the spot without a cloud service, asks for help when it is unsure, and can be updated without the risk of getting stuck with a worse model.</p>
+        </section>
+
+        <section class="lab-section" aria-labelledby="ev-built">
+          <h2 id="ev-built">What I built</h2>
+          <ul class="bullets">
+            <li>Trained a small image classifier (MobileNetV3-Small) in PyTorch on a public casting dataset, then exported it to ONNX to run on the Pi.</li>
+            <li>The Pi sends images with an unsure score to the server, plus a random 1 in 20 of the rest to catch confident mistakes.</li>
+            <li>Built a review page with OK, Faulty and Other buttons. The model's score stays hidden until I answer, so it can't influence the label.</li>
+            <li>Set up retraining in batches. A new model is promoted only if it passes a rule written before training.</li>
+            <li>Added model updates with rollback. The Pi verifies the download, tests the new model on 170 fixed images and goes back to the old one if it does badly.</li>
+          </ul>
+          <p style="margin-top:0.75rem">I set the goals, made the design decisions, ran the hardware and reviewed the results. I used Claude Code to write much of the code.</p>
+        </section>
+
+        <section class="lab-section" aria-labelledby="ev-results">
+          <h2 id="ev-results">What the tests showed</h2>
+          <ul class="bullets">
+            <li>In a one-time test on images kept out of training, the model caught 101 of 113 faulty castings and accepted 74 of 79 OK ones.</li>
+            <li>With the server app stopped, the Pi kept its 7 unsure images and delivered them all once it was back.</li>
+            <li>I sent the Pi a deliberately bad model. It missed 12 faulty images against a limit of 6, and the Pi restored the previous version.</li>
+          </ul>
+          <p style="margin-top:0.75rem">The accuracy is only a rough guide. The public photos include many near-copies of the same castings, and the background often differs between OK and faulty parts.</p>
+        </section>
+
+        <section class="lab-section" aria-labelledby="ev-fixes">
+          <h2 id="ev-fixes">Challenges I solved</h2>
+          <ul class="fixes">
+            <li><h3>Near-copies in the dataset</h3><p>Many of the 1,300 photos were rotated, mirrored or re-lit copies. A random split would have put copies in both training and test and flattered the results, so I grouped look-alikes first and split by group.</p></li>
+            <li><h3>A first model that rejected almost everything</h3><p>Set to miss at most 1% of faulty parts, it rejected 63 of 69 OK images. Larger images made it worse. Allowing about 5% missed and adding 79 OK images from four new groups brought that down to between 17 and 30 across three training runs.</p></li>
+            <li><h3>An overheating Pi</h3><p>The first full-load run reached 82 °C and hit the soft temperature limit. Turning off thread spinning in ONNX Runtime cooled it by about 16 °C for under 1% less speed, and I set the fan to speed up earlier.</p></li>
+            <li><h3>More data that didn't help</h3><p>Of four retraining batches, the first cut wrong rejects from an average of 25.7 to 13.7 of 69. The next three did worse, and the promotion rule turned them down.</p></li>
+          </ul>
+        </section>
+
+        <section class="lab-section" aria-labelledby="ev-next">
+          <h2 id="ev-next">Limits and next steps</h2>
+          <p>So far it has only seen saved photos of one type of casting, so it isn't ready for real inspection. A final comparison couldn't show that the retrained model was really better, so the first model is still the one in use.</p>
+          <p>Next, I'll add a camera with even lighting, photograph my own parts with OK and faulty ones on the same background, and train a new model on them.</p>
         </section>
 
         <div class="detail-foot"><a class="back" href="#lab">Back to Lab</a></div>
