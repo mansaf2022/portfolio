@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Robot Cell</title>
+<meta name="claude:search" content="Robot Cell is a factory automation puzzle game. The player draws conveyor belts, places robot arms and vision cameras and part sensors, and gives each arm a short pick, place and wait program to sort, press, assemble and kit parts across fourteen levels. A sandbox mode lets the player place and set up infeeds, crates, presses, jigs, tables and fences on an empty floor and save four layouts. A 3D workshop with a worn concrete floor, green machinery and jointed orange robots, run from a steel control console. Similar in spirit to Opus Magnum or a small Factorio.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&family=Saira+Stencil+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <section id="stage" aria-label="Shop floor">
+    <canvas id="cv" tabindex="0" aria-label="Shop floor. Arrow keys move the cursor, Enter uses the selected tool."></canvas>
+    <div id="sign"><h1>Robot Cell</h1><button id="mode">Sandbox</button><button id="snd">Sound on</button></div>
+    <div id="tags" aria-hidden="true"></div>
+    <div id="win" hidden></div>
+    <p id="wait">Switching on the lights…</p>
+  </section>
+  <aside id="side">
+    <section id="job" aria-label="Work order"></section>
+    <section id="arm" aria-label="Teach pendant"></section>
+  </aside>
+  <footer id="desk">
+    <div class="line">
+      <nav id="levels" aria-label="Levels"></nav>
+      <p id="status" role="status"></p>
+    </div>
+    <div class="line keys">
+      <div id="tools" role="group" aria-label="Tools"></div>
+      <div role="group" aria-label="Edit"><button id="undo">Undo</button><button id="redo">Redo</button><button id="clear">Clear</button></div>
+    </div>
+    <div role="group" aria-label="Run" class="keys runs"><div class="two"><div role="group" aria-label="Speed" class="speed"><button data-s="1">1×</button><button data-s="3">3×</button><button data-s="8">8×</button></div><div><button id="reset">Reset</button><button id="step">Step</button></div></div><button id="run">Run</button></div>
+  </footer>
+</main>
+<script src="sim.js"></script>
+<script src="view.js"></script>
+<script src="game.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script type="module">
+const wait = document.getElementById('wait');
+try {
+  const base = 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/';
+  const [T, a, b, c] = await Promise.all([import('three'), import(base + 'geometries/RoundedBoxGeometry.js'), import(base + 'utils/BufferGeometryUtils.js'), import(base + 'environments/RoomEnvironment.js')]);
+  await Promise.race([document.fonts.load('40px "Saira Stencil One"').then(() => document.fonts.load('600 40px "Archivo Narrow"')), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
+  startGame(T, { ...a, ...b, ...c });
+  wait.remove();
+} catch (e) {
+  console.error(e);
+  wait.textContent = 'The shop floor could not be drawn. The game needs an internet connection and a browser with 3D graphics (WebGL) turned on.';
+}
+</script>
+</body>
+</html>
